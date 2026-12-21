@@ -213,6 +213,12 @@ describe("MMM-Seasons", () => {
 			expect(content.textContent).toBe("");
 		});
 
+		test.each(["bob's-leaf.png", "a\"b.png"])("image names with quotes are shown: %s", (name) => {
+			const content = render({ seasons: { fall: { images: [`my-images/${name}`] } } }, "fall").querySelector(".particle-content");
+			// compare unescaped, as the serialization may escape quotes
+			expect(content.style.backgroundImage.replace(/\\/g, "")).toContain(`my-images/${name}`);
+		});
+
 		test("emojis are rendered as text, not HTML", () => {
 			const wrapper = render({ seasons: { fall: { emojis: ["<b>x</b>"] } } }, "fall");
 			expect(wrapper.querySelector("b")).toBeNull();

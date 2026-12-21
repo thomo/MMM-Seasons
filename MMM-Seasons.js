@@ -366,7 +366,8 @@ Module.register("MMM-Seasons", {
 		if (item.image) {
 			content.style.width = size + "px";
 			content.style.height = size + "px";
-			content.style.backgroundImage = "url('" + item.image + "')";
+			// escape quotes and backslashes, otherwise e.g. "bob's-leaf.png" ends the css string early
+			content.style.backgroundImage = "url(\"" + item.image.replace(/["'\\]/g, "\\$&") + "\")";
 		} else {
 			content.style.fontSize = size + "px";
 			content.textContent = item.emoji;
