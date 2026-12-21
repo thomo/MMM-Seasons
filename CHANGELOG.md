@@ -1,3 +1,7 @@
+## Unreleased
+
+- fix: images with an apostrophe in their file name or path (e.g. `bob's-leaf.png`) are now shown
+
 ## 1.0.0 - 2026-11-05
 
 Initial version, based on [MMM-Snow](https://github.com/MichMich/MMM-Snow) by Michael Teeuw.
