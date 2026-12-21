@@ -1,4 +1,4 @@
-## Unreleased
+## 1.0.1 - 2026-12-21
 
 - fix: images with an apostrophe in their file name or path (e.g. `bob's-leaf.png`) are now shown
 

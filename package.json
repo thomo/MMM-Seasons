@@ -1,6 +1,6 @@
 {
   "name": "mmm-seasons",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "MMM-Seasons is a module for MagicMirror² that lets things drift across your mirror, themed by the current season and special occasions.",
   "main": "MMM-Seasons.js",
   "author": "Thomas Mohaupt",
