@@ -176,6 +176,29 @@ config: {
 }
 ````
 
+## Development
+
+The module has no runtime dependencies, so no `npm install` is needed to run it. Linting and tests need Node.js 20.19 or newer:
+
+````sh
+npm install
+npm run lint
+npm test
+````
+
+### Releasing
+
+1. Bump `version` in `package.json` and `package-lock.json` (`npm version X.Y.Z --no-git-tag-version`) and add a `## X.Y.Z - YYYY-MM-DD` section to `CHANGELOG.md`.
+2. Merge the change into `main`.
+3. Tag the commit and push the tag:
+
+   ````sh
+   git tag -a vX.Y.Z -m "vX.Y.Z"
+   git push origin vX.Y.Z
+   ````
+
+The [Release workflow](.github/workflows/release.yml) then checks that the tag matches `package.json`, runs lint and tests, and creates the GitHub release with the matching `CHANGELOG.md` section as release notes.
+
 ## Changelog
 
 All notable changes to this project will be documented in the [CHANGELOG.md](CHANGELOG.md) file.

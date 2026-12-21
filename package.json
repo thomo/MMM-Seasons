@@ -13,5 +13,26 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/thomo/MMM-Seasons"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint --fix",
+    "test": "jest"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^6.1.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-jest": "^29.17.5",
+    "globals": "^17.15.0",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2"
+  },
+  "overrides": {
+    "minimatch": "^11.0.8",
+    "glob": "^15.0.9"
   }
 }
