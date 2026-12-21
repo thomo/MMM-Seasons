@@ -185,13 +185,14 @@ Module.register("MMM-Seasons", {
 
 	// returns the theme settings and the list of particle items to choose from
 	getTheme: function(name) {
+		var seasonSettings;
 		if (this.themes[name]) {
-			var settings = this.getSeasonSettings(name);
-			return { settings: settings, items: this.getItems(settings) };
+			seasonSettings = this.getSeasonSettings(name);
+			return { settings: seasonSettings, items: this.getItems(seasonSettings) };
 		}
 
 		var occasion = this.getOccasions()[name];
-		var seasonSettings = this.getSeasonSettings(this.getSeason(new Date()));
+		seasonSettings = this.getSeasonSettings(this.getSeason(new Date()));
 		// an occasion inherits how the season moves, but not what the season shows
 		var settings = Object.assign({}, seasonSettings, {
 			"emojis": [], "images": null, "imagePrefix": null, "imagesCount": 0
